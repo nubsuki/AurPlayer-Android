@@ -1,12 +1,11 @@
 <div align="center">
 
-<img src="app/src/main/assets/settings/icon.png" alt="AurPlayer icon" width="120" />
+<img src="docs/banner.png" alt="AurPlayer, a simple Android app for YouTube Music" width="100%" />
 
-# AurPlayer for Android
+<br />
+<br />
 
-**A simple Android app for YouTube Music.**
-
-[![Download for Android](https://img.shields.io/badge/Download_for_Android-E60A5A?style=for-the-badge)](https://github.com/nubsuki/AurPlayer-Android/releases/latest)
+[![Download for Android](https://img.shields.io/badge/Download_for_Android-E60A5A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/nubsuki/AurPlayer-Android/releases/latest)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/nubsuki)
 
 [![Release](https://img.shields.io/github/v/release/nubsuki/AurPlayer-Android?style=flat-square&color=E60A5A)](https://github.com/nubsuki/AurPlayer-Android/releases)
@@ -14,20 +13,46 @@
 [![Stars](https://img.shields.io/github/stars/nubsuki/AurPlayer-Android?style=flat-square&color=E60A5A)](https://github.com/nubsuki/AurPlayer-Android/stargazers)
 [![License](https://img.shields.io/github/license/nubsuki/AurPlayer-Android?style=flat-square&color=E60A5A)](LICENSE)
 
-[Features](#features) · [Plugins](#plugins) · [Download](#download)
+[Features](#features) · [Screenshots](#screenshots) · [Download](#download) · [Plugins](#plugins) · [Other versions](#other-versions)
 
 </div>
 
-This is the Android version of [AurPlayer](https://github.com/nubsuki/AurPlayer-Rust). It is a separate app made with Kotlin, and it does not have every feature of the Windows version. The build was made with help of Claude.
+AurPlayer plays YouTube Music on your phone, and keeps playing when you leave the app. It is made with Kotlin, and the build was made with help of Claude.
 
 ## Features
 
-- **Background play**: keeps the music playing when you leave the app or turn the screen off, with controls in the notification.
-- **Listen Along**: host a party, or join an open one, and hear the same music at the same time. It works together with the Windows app. You can also see the open parties at [aurplayer.nubsuki.xyz](https://aurplayer.nubsuki.xyz).
+- **Background play**: keeps the music playing with the screen off, with controls in the notifications.
+- **Listen Along**: host a party, or join an open one, and hear the same music at the same time. It works with the Windows app too, and you can see the open parties at [aurplayer.nubsuki.xyz](https://aurplayer.nubsuki.xyz).
 - **Plugins**: add optional features from a zip.
-- **Update notice**: tells you in **About** when a new version is out.
+- **Update notice**: tells you when a new version is out.
 
 Tap the gear at the top of the app to open the settings.
+
+## Screenshots
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/home.png" alt="YouTube Music in AurPlayer" width="190" /></td>
+    <td align="center"><img src="docs/player.png" alt="A song playing" width="190" /></td>
+    <td align="center"><img src="docs/controls.png" alt="The music controls in the notifications" width="190" /></td>
+    <td align="center"><img src="docs/listen-along.png" alt="Hosting a party in Listen Along" width="190" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Home</strong></td>
+    <td align="center"><strong>Player</strong></td>
+    <td align="center"><strong>Controls</strong></td>
+    <td align="center"><strong>Listen Along</strong></td>
+  </tr>
+</table>
+
+## Download
+
+AurPlayer needs Android 11 or newer, and is not on the Play Store.
+
+1. Get the `.apk` file from [Releases](https://github.com/nubsuki/AurPlayer-Android/releases/latest).
+2. Open it on your phone. Android may ask you to allow installs from your browser first.
+
+To update, install the new version the same way. Your sign-in and plugins stay.
 
 ## Plugins
 
@@ -40,14 +65,14 @@ AurPlayer comes without plugins. You can find optional ones in [AurPlayer-Plugin
 > [!WARNING]
 > Only install plugins you trust, because they can see and change your YouTube Music page.
 
-## Download
+## Other versions
 
-AurPlayer needs Android 11 or newer, and is not on the Play Store.
+| App | Works on | About |
+| --- | --- | --- |
+| [AurPlayer-Rust](https://github.com/nubsuki/AurPlayer-Rust) | Windows, for now | The new desktop version |
+| [AurPlayer-Electron](https://github.com/nubsuki/AurPlayer) | Windows, Linux and macOS (experimental) | The first desktop version |
 
-1. Get the `.apk` file from [Releases](https://github.com/nubsuki/AurPlayer-Android/releases/latest).
-2. Open it on your phone. Android may ask you to allow installs from your browser first.
-
-To update, install the new version the same way. Your sign-in and plugins stay.
+Compared with the Electron version, the Rust version is **over 95% smaller**, and uses **18 to 34% less memory** and **34 to 43% less CPU**. See [how it was measured](https://github.com/nubsuki/AurPlayer-Rust#performance).
 
 ## Disclaimer
 
