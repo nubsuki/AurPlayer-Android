@@ -1,0 +1,4 @@
+# The Linux and Mac build script breaks with Windows line endings.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

@@ -1,0 +1,17 @@
+# Build files
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# This PC's settings
+local.properties
+.idea/
+*.iml
+.vscode/
+
+# Keys that sign releases. Never upload these.
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://plugins.aurplayer.invalid https://api.dicebear.com https://lh3.googleusercontent.com https://i.ytimg.com https://yt3.ggpht.com; frame-src https://plugins.aurplayer.invalid">
+  <title>Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+  <script src="listen-along.js" defer></script>
+  <script src="about.js" defer></script>
+</head>
+<body>
+  <header>
+    <button id="close" aria-label="Back to music">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <h1>Settings</h1>
+  </header>
+  <nav class="tabs">
+    <button id="show-plugins" aria-pressed="true">Plugins</button>
+    <button id="show-listen-along" aria-pressed="false">Listen Along</button>
+    <button id="show-about" aria-pressed="false">About<span id="update-mark" aria-label="Update available" hidden></span></button>
+  </nav>
+
+  <main id="plugins">
+    <h2>Plugins</h2>
+    <p class="dim">Plugins can see and change your YouTube Music page. Only add ones you trust.</p>
+    <section id="plugin-list"></section>
+    <p class="dim">Tap + to add a plugin from a zip. Changes reload the music page.</p>
+    <button id="more-info" class="link">More info on GitHub</button>
+    <p id="error" role="alert"></p>
+    <button id="install" aria-label="Install plugin">
+      <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    </button>
+  </main>
+
+  <main id="listen-along" hidden>
+    <h2>Listen Along</h2>
+    <p class="dim">Listen to the same song at the same time as your friends.</p>
+    <section id="party" class="card" hidden>
+      <b id="party-title"></b>
+      <div id="party-members"></div>
+      <p id="party-help" class="dim"></p>
+      <button id="leave-party" class="btn"></button>
+    </section>
+    <p id="party-message" role="status"></p>
+    <form id="name-form" class="card">
+      <label for="username">Your name</label>
+      <div class="field">
+        <input id="username" maxlength="24" placeholder="3 to 24 letters or numbers" spellcheck="false" autocomplete="off">
+        <button id="save-name" class="btn primary" hidden>Save</button>
+      </div>
+    </form>
+    <button id="host-party" class="btn primary">Host a party</button>
+    <p id="party-error" class="error" role="alert"></p>
+    <input id="party-search" type="search" placeholder="Search by host or party code" aria-label="Search parties" spellcheck="false" autocomplete="off">
+    <p id="server-error" class="error"></p>
+    <section id="party-list"></section>
+  </main>
+
+  <main id="about" hidden>
+    <section class="card about">
+      <img src="icon.png" alt="">
+      <h2>AurPlayer</h2>
+      <p class="dim">A simple app for YouTube Music.</p>
+      <p id="app-version"></p>
+      <p id="update-status" role="status"></p>
+      <button id="open-update" class="btn primary" hidden>Get it on GitHub</button>
+      <button id="open-github" class="btn">
+        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        View on GitHub
+      </button>
+    </section>
+    <section id="release-notes" class="card" hidden></section>
+    <p class="note dim">This is an independent open-source project and is not affiliated with, endorsed by, or sponsored by YouTube, Google LLC, or Alphabet Inc.</p>
+  </main>
+
+  <template id="party-card">
+    <article class="card open-party">
+      <img class="cover" alt="">
+      <div>
+        <p class="party-host"></p>
+        <b class="party-song"></b>
+        <p class="party-artist dim"></p>
+      </div>
+      <button class="btn primary">Join</button>
+    </article>
+  </template>
+
+  <template id="plugin-card">
+    <article class="plugin">
+      <div class="plugin-header">
+        <button class="open">
+          <span class="icon"></span>
+          <span class="title">
+            <b class="name"></b>
+            <span class="version dim"></span>
+          </span>
+        </button>
+        <button class="uninstall">
+          <svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5-1-1h-5l-1 1H5v2h14V4h-3.5z"/></svg>
+          <span hidden>Uninstall?</span>
+        </button>
+        <input type="checkbox" class="switch">
+      </div>
+      <p class="error"></p>
+      <div class="more">
+        <p class="description dim"></p>
+        <p class="status"></p>
+        <dl class="details dim"></dl>
+        <iframe class="panel" sandbox="allow-scripts"></iframe>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
