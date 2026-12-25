@@ -58,9 +58,9 @@ To update, install the new version the same way. Your sign-in and plugins stay.
 
 AurPlayer comes without plugins. You can find optional ones in [AurPlayer-Plugins](https://github.com/nubsuki/AurPlayer-Plugins).
 
-1. Download the zip with the plugins. You do not need to extract it.
+1. Download the zip of each plugin you want from [its releases](https://github.com/nubsuki/AurPlayer-Plugins/releases/latest). You do not need to extract it.
 2. In AurPlayer, open the settings and tap **+** in the **Plugins** tab.
-3. Pick the zip. This installs every plugin in it, and you can turn off or remove the ones you do not want.
+3. Pick a zip. Do this again for each plugin.
 
 > [!WARNING]
 > Only install plugins you trust, because they can see and change your YouTube Music page.
