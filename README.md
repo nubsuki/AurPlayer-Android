@@ -13,7 +13,7 @@
 [![Stars](https://img.shields.io/github/stars/nubsuki/AurPlayer-Android?style=flat-square&color=E60A5A)](https://github.com/nubsuki/AurPlayer-Android/stargazers)
 [![License](https://img.shields.io/github/license/nubsuki/AurPlayer-Android?style=flat-square&color=E60A5A)](LICENSE)
 
-[Features](#features) · [Screenshots](#screenshots) · [Download](#download) · [Plugins](#plugins) · [Other versions](#other-versions)
+[Features](#features) · [Screenshots](#screenshots) · [Download](#download) · [Library](#library) · [Plugins](#plugins) · [Other versions](#other-versions)
 
 </div>
 
@@ -23,6 +23,7 @@ AurPlayer plays YouTube Music on your phone, and keeps playing when you leave th
 
 - **Background play**: keeps the music playing with the screen off, with controls in the notifications.
 - **Listen Along**: host a party, or join an open one, and hear the same music at the same time. It works with the Windows app too, and you can see the open parties at [aurplayer.nubsuki.xyz](https://aurplayer.nubsuki.xyz).
+- **Library**: plays music from your own Navidrome server, also when you have no internet.
 - **Plugins**: add optional features from a zip.
 - **Update notice**: tells you when a new version is out.
 
@@ -53,6 +54,19 @@ AurPlayer needs Android 11 or newer, and is not on the Play Store.
 2. Open it on your phone. Android may ask you to allow installs from your browser first.
 
 To update, install the new version the same way. Your sign-in and plugins stay.
+
+## Library
+
+Library is a separate player for your own music. It works with [Navidrome](https://www.navidrome.org) and other servers with the Subsonic API.
+
+1. Open the settings and tap **Library** at the top.
+2. Log in with your server's address, your username and your password.
+
+Keep playlists on your phone for when you have no internet, or let the app save songs while you play them.
+
+Tap **Online** to go back to YouTube Music. The app opens in the mode you used last.
+
+Servers need HTTPS, except in your home network. The app does not keep your password, only an encrypted login token. When you log out, you can keep your saved songs or delete them.
 
 ## Plugins
 

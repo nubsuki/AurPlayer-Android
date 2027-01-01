@@ -23,6 +23,7 @@ import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
+import dev.nubsuki.aurplayer.offline.OfflineActivity
 import java.io.IOException
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -62,6 +63,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // YouTube Music never loads in the Library.
+        if (isOffline(this)) return openOffline()
         plugins = PluginStore(this)
         music = MusicView(this, { PlaybackService.update(this, it) }, ::onGear, ::sendToServer)
         music.webViewClient = MusicClient()
@@ -95,6 +98,11 @@ class MainActivity : Activity() {
         updatePluginScripts {
             music.loadUrl(savedInstanceState?.getString("url") ?: HOME)
         }
+    }
+
+    private fun openOffline() {
+        startActivity(Intent(this, OfflineActivity::class.java))
+        finish()
     }
 
     // Settings
@@ -182,6 +190,10 @@ class MainActivity : Activity() {
             "leave_party" -> {
                 listenAlong.leave()
                 reply(null, null)
+            }
+            "go_offline" -> {
+                setOffline(this, true)
+                openOffline()
             }
             "get_version" -> reply(version(), null)
             "check_releases" -> inBackground(reply, serverThread) { findReleases(loadReleases(), version()) }
@@ -347,6 +359,9 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        super.onDestroy()
+        // Nothing was opened for the Library.
+        if (!::music.isInitialized) return
         listenAlong.destroy()
         PlaybackService.control = {}
         PlaybackService.onUnplugged = {}
@@ -355,7 +370,6 @@ class MainActivity : Activity() {
         serverThread.shutdownNow()
         closeSettings()
         music.destroy()
-        super.onDestroy()
     }
 
     private inner class MusicClient : WebViewClient() {

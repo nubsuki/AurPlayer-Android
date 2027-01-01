@@ -12,24 +12,7 @@ const PANEL_COMMANDS = {
 
 const byId = (id) => document.getElementById(id);
 
-// Runs a command in the app, see `runCommand` in `MainActivity.kt`.
-const waiting = new Map();
-let lastId = 0;
-
-function invoke(name, args = {}) {
-  return new Promise((resolve, reject) => {
-    waiting.set(++lastId, { resolve, reject });
-    aurplayerApp.postMessage(JSON.stringify({ id: lastId, name, args }));
-  });
-}
-
-aurplayerApp.onmessage = ({ data }) => {
-  const { id, result, error } = JSON.parse(data);
-  const { resolve, reject } = waiting.get(id);
-  waiting.delete(id);
-  if (error === undefined) resolve(result);
-  else reject(new Error(error));
-};
+byId("go-offline").addEventListener("click", () => invoke("go_offline"));
 
 const TABS = ["plugins", "listen-along", "about"];
 for (const name of TABS) {

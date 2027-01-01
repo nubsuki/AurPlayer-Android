@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://plugins.aurplayer.invalid https://api.dicebear.com https://lh3.googleusercontent.com https://i.ytimg.com https://yt3.ggpht.com; frame-src https://plugins.aurplayer.invalid">
   <title>Settings</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
   <script src="main.js" defer></script>
   <script src="listen-along.js" defer></script>
   <script src="about.js" defer></script>
@@ -16,6 +17,10 @@
       <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
     </button>
     <h1>Settings</h1>
+    <div class="mode" role="group" aria-label="Mode">
+      <button aria-pressed="true">Online</button>
+      <button id="go-offline" aria-pressed="false">Library</button>
+    </div>
   </header>
   <nav class="tabs">
     <button id="show-plugins" aria-pressed="true">Plugins</button>

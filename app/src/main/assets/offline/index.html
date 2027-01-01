@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Library</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></symbol>
+    <symbol id="i-cloud-done" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-3.5-3.5 1.41-1.41L10 14.17 15.18 9l1.41 1.41L10 17z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+    <symbol id="i-previous" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></symbol>
+    <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+    <symbol id="i-large" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+    <symbol id="i-small" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  </svg>
+
+  <div id="screen">
+    <header>
+      <button id="back" class="round" aria-label="Back to your playlists" hidden><svg><use href="#i-back"/></svg></button>
+      <div class="mode" role="group" aria-label="Mode">
+        <button id="go-online" aria-pressed="false">Online</button>
+        <button aria-pressed="true">Library</button>
+      </div>
+      <button id="refresh" class="round" aria-label="Refresh" hidden><svg><use href="#i-refresh"/></svg></button>
+      <button id="open-saved" class="round" aria-label="Saved songs" hidden><svg><use href="#i-cloud-done"/></svg></button>
+      <button id="open-account" class="round" aria-label="Account and storage" hidden><svg><use href="#i-person"/></svg></button>
+    </header>
+
+    <main id="login" hidden>
+      <h1>Your own music, with or without internet</h1>
+      <p class="dim">Log in to your Navidrome server. Other servers with the Subsonic API work too.</p>
+      <form id="login-form">
+        <label for="server">Server address</label>
+        <input id="server" inputmode="url" placeholder="music.example.com" autocapitalize="none" autocomplete="off" spellcheck="false" required>
+        <label for="username">Username</label>
+        <input id="username" autocapitalize="none" autocomplete="username" spellcheck="false" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <p id="login-error" role="alert"></p>
+        <button id="log-in" class="btn primary">Log in</button>
+      </form>
+      <button id="play-kept" class="btn" hidden><svg><use href="#i-cloud-done"/></svg>Your saved songs</button>
+    </main>
+
+    <main id="home" hidden>
+      <div id="no-connection" class="notice" hidden>
+        <p>No connection to your server. Saved songs still play.</p>
+        <button id="try-again" class="btn">Try again</button>
+      </div>
+      <div id="home-top">
+        <h1>Playlists</h1>
+        <div id="views" class="mode" role="group" aria-label="View">
+          <button data-view="large" aria-label="Large covers"><svg><use href="#i-large"/></svg></button>
+          <button data-view="small" aria-label="Small covers"><svg><use href="#i-small"/></svg></button>
+          <button data-view="list" aria-label="List"><svg><use href="#i-list"/></svg></button>
+        </div>
+      </div>
+      <p id="no-playlists" class="dim" hidden>Your server has no playlists yet. Make one there, and it shows up here.</p>
+      <section id="playlists"></section>
+    </main>
+
+    <main id="playlist" hidden>
+      <div id="playlist-top">
+        <div class="cover"><svg><use href="#i-note"/></svg><img id="playlist-cover" alt=""></div>
+        <div id="playlist-title">
+          <div>
+            <h1 id="playlist-name"></h1>
+            <p id="playlist-info" class="dim"></p>
+          </div>
+          <button id="pin" class="round" aria-label="Pin this playlist"><svg><use href="#i-pin"/></svg></button>
+        </div>
+        <div class="actions">
+          <button id="play-all" class="btn primary"><svg><use href="#i-play"/></svg>Play</button>
+          <button id="shuffle-all" class="btn" aria-label="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
+          <button id="save-all" class="btn"><svg><use href="#i-cloud"/></svg><span>Remove?</span></button>
+        </div>
+      </div>
+      <p id="playlist-message" class="dim" role="status"></p>
+      <section id="songs"></section>
+    </main>
+
+    <div id="bar" hidden>
+      <button id="open-player" aria-label="Open the player">
+        <div class="cover"><svg><use href="#i-note"/></svg><img alt=""></div>
+        <span><b class="song-title"></b><span class="song-artist dim"></span></span>
+      </button>
+      <button class="round play-pause" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <button class="round next" aria-label="Next"><svg><use href="#i-next"/></svg></button>
+      <div id="bar-progress"></div>
+    </div>
+  </div>
+
+  <section id="player" aria-label="Player" inert>
+    <button id="close-player" class="round" aria-label="Close the player"><svg><use href="#i-down"/></svg></button>
+    <div class="cover"><svg><use href="#i-note"/></svg><img alt=""></div>
+    <div id="controls">
+      <div>
+        <h2 class="song-title"></h2>
+        <p class="song-artist"></p>
+      </div>
+      <div>
+        <input id="seek" type="range" min="0" max="0" value="0" aria-label="Position">
+        <div id="times"><span id="position"></span><span id="duration"></span></div>
+      </div>
+      <div id="buttons">
+        <button id="shuffle" class="round" aria-label="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
+        <button id="previous" class="round" aria-label="Previous"><svg><use href="#i-previous"/></svg></button>
+        <button class="round play-pause" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+        <button class="round next" aria-label="Next"><svg><use href="#i-next"/></svg></button>
+        <button id="repeat" class="round" aria-label="Repeat"><svg><use href="#i-repeat"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="account">
+    <h2 id="account-name"></h2>
+    <p id="account-server" class="dim"></p>
+    <p id="account-space"></p>
+    <label id="save-played">
+      <span><b>Save while playing</b><span class="dim">Songs you play stay on your phone.</span></span>
+      <input type="checkbox" role="switch">
+    </label>
+    <button id="remove-all" class="btn">Remove all saved songs</button>
+    <button id="log-out" class="btn">Log out</button>
+    <button id="close-account" class="btn primary">Done</button>
+  </dialog>
+
+  <dialog id="ask-keep">
+    <h2>Keep your saved songs?</h2>
+    <p class="dim">You can play them without logging in. Logging in to a different server deletes them.</p>
+    <button id="keep-songs" class="btn primary">Keep songs</button>
+    <button id="delete-songs" class="btn">Delete songs</button>
+    <button id="stay" class="btn">Cancel</button>
+  </dialog>
+
+  <p id="toast" role="status"></p>
+
+  <template id="playlist-card">
+    <button class="playlist">
+      <div class="cover"><svg><use href="#i-note"/></svg><img alt="" loading="lazy"><span class="pin"><svg><use href="#i-pin"/></svg></span></div>
+      <b></b>
+      <span class="dim"><svg><use href="#i-check"/></svg><span></span></span>
+    </button>
+  </template>
+
+  <template id="song-row">
+    <article class="song">
+      <button class="play-song">
+        <div class="cover"><svg><use href="#i-note"/></svg><img alt="" loading="lazy"></div>
+        <span><b></b><span class="dim"></span></span>
+      </button>
+      <button class="round saved" aria-label="Remove this saved song" hidden>
+        <svg><use href="#i-check"/></svg>
+        <span>Remove?</span>
+      </button>
+    </article>
+  </template>
+</body>
+</html>

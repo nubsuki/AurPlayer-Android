@@ -60,7 +60,7 @@ fun loadPlugin(folder: File): Plugin {
     }
     val serverPaths = manifest.strings("serverPaths")
     if (!serverPaths.all(Regex("(/[A-Za-z0-9_-]+)+")::matches)) {
-        throw PluginException("\"serverPaths\" must be plain paths, such as /api/download")
+        throw PluginException("\"serverPaths\" must be plain paths, such as /api/playlists")
     }
     return Plugin(
         name = name,
