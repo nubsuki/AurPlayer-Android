@@ -77,14 +77,22 @@ body.has-song main { padding-bottom: calc(104px + var(--bottom)); }
 
 /* Login */
 
-#login { display: grid; gap: 12px; max-width: 480px; padding-top: 40px; }
-#login-form { display: grid; gap: 8px; margin-top: 20px; }
-#login-form label { margin-top: 8px; font-weight: 600; }
-#login-form input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; font-size: 16px; }
-#login-form input::placeholder { color: #6d6d78; }
-#login-form .btn { min-height: 52px; margin-top: 16px; border-radius: 26px; }
-#play-kept { min-height: 52px; border-radius: 26px; }
-#login-error { margin-top: 8px; color: var(--danger); }
+#login { display: grid; gap: 8px; max-width: 480px; padding-top: 48px; --tint: #4d0c27; }
+#login h1 { font-size: 34px; }
+#login > .dim { font-size: 15px; text-wrap: balance; }
+#login-form { display: grid; gap: 16px; margin-top: 24px; }
+#login .row { min-height: 72px; padding: 0 4px 0 16px; transition: background 0.2s; }
+#login .row:focus-within { background: rgba(255, 255, 255, 0.05); }
+#login .row:focus-within > svg { color: #ff5c96; }
+#login label { padding: 12px 0; }
+#login label span { display: block; color: var(--text-dim); font-size: 13px; font-weight: 400; }
+#login input { width: 100%; height: 26px; border: none; outline: none; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 500; }
+#login input::placeholder { color: #6d6d78; }
+#show-password { color: var(--text-dim); }
+#show-password[aria-pressed="true"] { color: var(--text); }
+#login .btn { min-height: 54px; border-radius: 27px; }
+#play-kept { margin-top: 4px; }
+#login-error { padding: 0 4px; color: var(--danger); font-size: 14px; }
 
 /* Playlists */
 
@@ -136,8 +144,9 @@ body.has-song main { padding-bottom: calc(104px + var(--bottom)); }
 
 /* One playlist */
 
-#playlist { position: relative; padding-top: 8px; }
-#playlist::before {
+:is(#login, #playlist) { position: relative; }
+#playlist { padding-top: 8px; }
+:is(#login, #playlist)::before {
   content: "";
   position: absolute;
   top: calc(-56px - var(--top));
@@ -148,7 +157,7 @@ body.has-song main { padding-bottom: calc(104px + var(--bottom)); }
   background: linear-gradient(var(--tint), transparent);
   transform: translateX(-50%);
 }
-body:has(#playlist:not([hidden])) header:not(.scrolled) { background: none; }
+body:has(:is(#login, #playlist):not([hidden])) header:not(.scrolled) { background: none; }
 
 #playlist-top { display: grid; gap: 16px; margin-bottom: 20px; }
 #playlist-top .cover { width: min(58vw, 260px); border-radius: 16px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
@@ -281,19 +290,36 @@ dialog {
   width: min(100%, 480px);
   max-width: none;
   margin: auto auto 0;
-  padding: 24px 20px calc(20px + var(--bottom));
+  padding: 28px 16px calc(16px + var(--bottom));
   border: none;
-  border-radius: 24px 24px 0 0;
-  background: #1a1a1f;
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(color-mix(in srgb, var(--tint) 70%, #17171b), #17171b 220px);
   color: inherit;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
 }
-dialog[open] { display: grid; gap: 12px; }
+dialog[open] { display: grid; gap: 12px; transform: none; }
+@starting-style { dialog[open] { transform: translateY(100%); } }
+/* The handle */
+dialog::before { content: ""; position: absolute; top: 10px; left: 50%; width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); transform: translateX(-50%); }
 dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
-#account-server { overflow-wrap: anywhere; }
-#account-space { margin-bottom: 8px; }
-#save-played { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+
+#profile { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; padding-left: 4px; }
+#profile > div { flex: 1; min-width: 0; }
+#profile :is(h2, p) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#avatar { display: grid; flex-shrink: 0; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; }
+#close-account { color: var(--text-dim); }
+
+.rows { overflow: hidden; border-radius: 20px; background: rgba(255, 255, 255, 0.06); }
+.row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 10px 16px; font-weight: 600; }
+.row + .row { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.row > svg { flex-shrink: 0; color: var(--text-dim); }
+.row > :nth-child(2) { flex: 1; }
+.row .dim { font-weight: 400; }
+.row.asking, .row.asking > svg { color: var(--danger); }
+
 #save-played span { display: block; }
-#save-played input { position: relative; flex-shrink: 0; width: 48px; height: 28px; appearance: none; border-radius: 14px; background: #3a3a42; transition: background 0.2s; }
+#save-played input { position: relative; flex-shrink: 0; width: 48px; height: 28px; appearance: none; border-radius: 14px; background: #45454e; transition: background 0.2s; }
 #save-played input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
 #save-played input:checked { background: var(--accent); }
 #save-played input:checked::after { transform: translateX(20px); }

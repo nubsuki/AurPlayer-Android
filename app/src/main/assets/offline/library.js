@@ -357,8 +357,15 @@ function showQueue(newest) {
 
 // Login and account
 
+function showPassword(visible) {
+  byId("password").type = visible ? "text" : "password";
+  byId("show-password").ariaPressed = visible;
+}
+byId("show-password").addEventListener("click", () => showPassword(byId("password").type === "password"));
+
 byId("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  showPassword(false);
   const button = byId("log-in");
   button.disabled = true;
   button.textContent = "Connecting";
@@ -382,9 +389,10 @@ byId("login-form").addEventListener("submit", async (event) => {
 
 byId("open-account").addEventListener("click", () => {
   byId("account-name").textContent = library.username;
-  byId("account-server").textContent = library.server;
-  byId("account-space").textContent = `${songs(savedIds.size)} saved, ${size(library.size)} used`;
-  byId("remove-all").disabled = !savedIds.size;
+  byId("avatar").textContent = [...library.username][0]?.toUpperCase() ?? "";
+  byId("account-server").textContent = library.server.replace("https://", "");
+  byId("account-space").textContent = savedIds.size ? `${songs(savedIds.size)}, ${size(library.size)}` : "None yet";
+  byId("remove-all").hidden = !savedIds.size;
   savePlayed.checked = library.savePlayed;
   byId("account").showModal();
 });

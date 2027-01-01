@@ -32,6 +32,12 @@
     <symbol id="i-small" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zM7 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
   </svg>
 
@@ -48,15 +54,24 @@
     </header>
 
     <main id="login" hidden>
-      <h1>Your own music, with or without internet</h1>
-      <p class="dim">Log in to your Navidrome server. Other servers with the Subsonic API work too.</p>
+      <h1>Your own music</h1>
+      <p class="dim">Log in to Navidrome, or another server with the Subsonic API.</p>
       <form id="login-form">
-        <label for="server">Server address</label>
-        <input id="server" inputmode="url" placeholder="music.example.com" autocapitalize="none" autocomplete="off" spellcheck="false" required>
-        <label for="username">Username</label>
-        <input id="username" autocapitalize="none" autocomplete="username" spellcheck="false" required>
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="rows">
+          <div class="row">
+            <svg><use href="#i-server"/></svg>
+            <label><span>Server address</span><input id="server" inputmode="url" enterkeyhint="next" placeholder="music.example.com" autocapitalize="none" autocomplete="off" spellcheck="false" required></label>
+          </div>
+          <div class="row">
+            <svg><use href="#i-person"/></svg>
+            <label><span>Username</span><input id="username" enterkeyhint="next" autocapitalize="none" autocomplete="username" spellcheck="false" required></label>
+          </div>
+          <div class="row">
+            <svg><use href="#i-lock"/></svg>
+            <label><span>Password</span><input id="password" type="password" enterkeyhint="go" autocomplete="current-password" required></label>
+            <button id="show-password" type="button" class="round" aria-label="Show the password" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
         <p id="login-error" role="alert"></p>
         <button id="log-in" class="btn primary">Log in</button>
       </form>
@@ -147,17 +162,31 @@
     </div>
   </section>
 
-  <dialog id="account">
-    <h2 id="account-name"></h2>
-    <p id="account-server" class="dim"></p>
-    <p id="account-space"></p>
-    <label id="save-played">
-      <span><b>Save while playing</b><span class="dim">Songs you play stay on your phone.</span></span>
-      <input type="checkbox" role="switch">
-    </label>
-    <button id="remove-all" class="btn">Remove all saved songs</button>
-    <button id="log-out" class="btn">Log out</button>
-    <button id="close-account" class="btn primary">Done</button>
+  <dialog id="account" aria-labelledby="account-name">
+    <div id="profile">
+      <span id="avatar" aria-hidden="true"></span>
+      <div>
+        <h2 id="account-name"></h2>
+        <p id="account-server" class="dim"></p>
+      </div>
+      <button id="close-account" class="round" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <svg><use href="#i-cloud-done"/></svg>
+        <b>Saved songs</b>
+        <span id="account-space" class="dim"></span>
+      </div>
+      <label id="save-played" class="row">
+        <svg><use href="#i-note"/></svg>
+        <span><b>Save while playing</b><span class="dim">Songs you play stay on your phone</span></span>
+        <input type="checkbox" role="switch">
+      </label>
+      <button id="remove-all" class="row"><svg><use href="#i-delete"/></svg><span>Remove all saved songs</span></button>
+    </div>
+    <div class="rows">
+      <button id="log-out" class="row"><svg><use href="#i-log-out"/></svg><span>Log out</span></button>
+    </div>
   </dialog>
 
   <dialog id="ask-keep">

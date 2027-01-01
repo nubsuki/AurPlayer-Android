@@ -90,16 +90,20 @@ const closePlayer = () => setPlayerOpen(false);
 byId("open-player").addEventListener("click", () => setPlayerOpen(true));
 byId("close-player").addEventListener("click", closePlayer);
 
-// A swipe down also closes it.
-let touchStart = null;
-byId("player").addEventListener("touchstart", ({ target, touches }) => {
-  touchStart = target === byId("seek") ? null : touches[0];
-}, { passive: true });
-byId("player").addEventListener("touchend", ({ changedTouches: [end] }) => {
-  if (!touchStart) return;
-  const down = end.clientY - touchStart.clientY;
-  if (down > 90 && down > 2 * Math.abs(end.clientX - touchStart.clientX)) closePlayer();
-}, { passive: true });
+function closeOnSwipeDown(element, close) {
+  let start = null;
+  element.addEventListener("touchstart", ({ target, touches }) => {
+    // A scrolled panel moves back up first.
+    start = target === byId("seek") || element.scrollTop > 0 ? null : touches[0];
+  }, { passive: true });
+  element.addEventListener("touchend", ({ changedTouches: [end] }) => {
+    if (!start) return;
+    const down = end.clientY - start.clientY;
+    if (down > 90 && down > 2 * Math.abs(end.clientX - start.clientX)) close();
+  }, { passive: true });
+}
+closeOnSwipeDown(byId("player"), closePlayer);
+for (const dialog of all("dialog")) closeOnSwipeDown(dialog, () => dialog.close());
 
 tintWith(document.querySelector("#player img"), document.body);
 tintWith(byId("playlist-cover"), byId("playlist"));
