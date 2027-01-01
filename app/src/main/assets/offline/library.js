@@ -147,7 +147,9 @@ async function refresh() {
 
 byId("refresh").addEventListener("click", async () => {
   byId("refresh").disabled = true;
+  resetSongs();
   let reached = await refresh();
+  watchEnd();
   if (reached && open) reached = await refreshTracks(open);
   byId("refresh").disabled = false;
   // Other problems already show their own message.
@@ -157,6 +159,7 @@ byId("refresh").addEventListener("click", async () => {
 function setConnected(reached) {
   connected = reached;
   byId("no-connection").hidden = connected;
+  if (connected) songsReconnected();
   showHome();
   showStates();
 }
@@ -237,31 +240,33 @@ function showSongs() {
   const tracks = open.tracks ?? [];
   // The list of saved songs has no cover of its own.
   if (!open.coverArt) setCover(byId("playlist-cover"), tracks[0]?.coverArt);
-  byId("songs").replaceChildren(...tracks.map((track, index) => {
-    const row = byId("song-row").content.cloneNode(true).firstElementChild;
-    row.dataset.id = track.id;
-    row.querySelector("b").textContent = track.title;
-    row.querySelector(".dim").textContent = track.artist;
-    setCover(row.querySelector("img"), track.coverArt);
-    row.querySelector(".play-song").addEventListener("click", () => play(index));
-    const saved = row.querySelector(".saved");
-    saved.addEventListener("click", askFirst(saved, "Remove?", () => removeSaved([track.id])));
-    return row;
-  }));
+  byId("songs").replaceChildren(...tracks.map((track, index) => songRow(track, () => play(index))));
+}
+
+function songRow(track, onPlay) {
+  const row = byId("song-row").content.cloneNode(true).firstElementChild;
+  row.dataset.id = track.id;
+  row.querySelector("b").textContent = track.title;
+  row.querySelector(".dim").textContent = track.artist;
+  setCover(row.querySelector("img"), track.coverArt);
+  row.querySelector(".play-song").addEventListener("click", onPlay);
+  const saved = row.querySelector(".saved");
+  saved.addEventListener("click", askFirst(saved, "Remove?", () => removeSaved([track.id])));
+  return row;
 }
 
 /** Updates which songs are saved, and which one plays. */
 function showStates() {
-  if (!open) return;
-  const waitingIds = new Set(queue.waiting);
-  for (const row of byId("songs").children) {
+  for (const row of document.querySelectorAll(".song")) {
     const { id } = row.dataset;
     const saved = savedIds.has(id);
     row.querySelector(".saved").hidden = !saved;
     row.classList.toggle("unavailable", !connected && !saved);
     row.classList.toggle("current", id === playing.id);
   }
+  if (!open) return;
 
+  const waitingIds = new Set(queue.waiting);
   byId("pin").hidden = open.id === SAVED;
   byId("pin").ariaPressed = isPinned(open.id);
 
@@ -305,11 +310,13 @@ byId("pin").addEventListener("click", async () => {
 const trackIds = () => (open.tracks ?? []).map(({ id }) => id);
 
 /** Without a connection, only saved songs play. */
-const playable = () => (open.tracks ?? []).filter(({ id }) => connected || savedIds.has(id));
+const playable = (tracks = open.tracks ?? []) => tracks.filter(({ id }) => connected || savedIds.has(id));
 
-function play(index, shuffle = false) {
-  const tracks = playable();
-  const start = tracks.indexOf(open.tracks[index]);
+const play = (index, shuffle) => playFrom(open.tracks, index, shuffle);
+
+function playFrom(list, index, shuffle = false) {
+  const tracks = playable(list);
+  const start = tracks.indexOf(list[index]);
   if (start < 0) return toast("This song is not saved");
   run("play_songs", { ids: tracks.map(({ id }) => id), start, shuffle });
 }
@@ -365,6 +372,7 @@ byId("login-form").addEventListener("submit", async (event) => {
     byId("password").value = "";
     document.activeElement?.blur();
     await refresh();
+    watchEnd();
   } catch (error) {
     byId("login-error").textContent = error.message;
   }
@@ -402,6 +410,9 @@ async function logOut(keepSongs) {
   byId("ask-keep").close();
   await run("log_out", { keepSongs });
   open = null;
+  byId("search").value = "";
+  resetSongs();
+  showTab("playlists-tab");
   await loadLibrary();
 }
 const logOutWithoutSongs = askFirst(byId("log-out"), "Log out?", () => logOut(false));
@@ -433,6 +444,7 @@ function goBack() {
   if (dialog) dialog.close();
   else if (byId("player").classList.contains("open")) closePlayer();
   else if (open) closePlaylist();
+  else if (library.server && byId("search").value) clearSearch();
   else return false;
   return true;
 }

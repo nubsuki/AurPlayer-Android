@@ -5,6 +5,7 @@ import dev.nubsuki.aurplayer.offline.Playlist
 import dev.nubsuki.aurplayer.offline.ServerException
 import dev.nubsuki.aurplayer.offline.Track
 import dev.nubsuki.aurplayer.offline.createLogin
+import dev.nubsuki.aurplayer.offline.matches
 import dev.nubsuki.aurplayer.offline.onlyIn
 import dev.nubsuki.aurplayer.offline.readAnswer
 import dev.nubsuki.aurplayer.offline.readPlaylist
@@ -69,6 +70,13 @@ class SubsonicTest {
         assertEquals(playlist, readPlaylist(playlist.toJson()))
         assertEquals(true, readPlaylist(playlist.copy(pinned = true).toJson()).pinned)
         assertEquals(null, readPlaylist(playlist.copy(tracks = null).toJson()).tracks)
+    }
+
+    @Test
+    fun searchesSavedSongs() {
+        val track = Track("1", "Going Under", "Evanescence", "Fallen", "cover", 60)
+        for (query in listOf("", "going", "fallen UNDER", "evan")) assertEquals(query, true, track.matches(query))
+        assertFalse(track.matches("going home"))
     }
 
     @Test

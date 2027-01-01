@@ -59,14 +59,7 @@ To update, install the new version the same way. Your sign-in and plugins stay.
 
 Library is a separate player for your own music. It works with [Navidrome](https://www.navidrome.org) and other servers with the Subsonic API.
 
-1. Open the settings and tap **Library** at the top.
-2. Log in with your server's address, your username and your password.
-
-Keep playlists on your phone for when you have no internet, or let the app save songs while you play them.
-
-Tap **Online** to go back to YouTube Music. The app opens in the mode you used last.
-
-Servers need HTTPS, except in your home network. The app does not keep your password, only an encrypted login token. When you log out, you can keep your saved songs or delete them.
+Open the settings, tap **Library** at the top and log in to your server. It needs HTTPS, except in your home network.
 
 ## Plugins
 

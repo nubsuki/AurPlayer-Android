@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
   <script src="library.js" defer></script>
+  <script src="songs.js" defer></script>
   <script src="player.js" defer></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
     <symbol id="i-large" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
     <symbol id="i-small" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
   </svg>
 
@@ -67,15 +69,29 @@
         <button id="try-again" class="btn">Try again</button>
       </div>
       <div id="home-top">
-        <h1>Playlists</h1>
+        <div id="tabs" role="group" aria-label="Show">
+          <button data-tab="playlists-tab">Playlists</button>
+          <button data-tab="songs-tab">Songs</button>
+        </div>
         <div id="views" class="mode" role="group" aria-label="View">
           <button data-view="large" aria-label="Large covers"><svg><use href="#i-large"/></svg></button>
           <button data-view="small" aria-label="Small covers"><svg><use href="#i-small"/></svg></button>
           <button data-view="list" aria-label="List"><svg><use href="#i-list"/></svg></button>
         </div>
       </div>
-      <p id="no-playlists" class="dim" hidden>Your server has no playlists yet. Make one there, and it shows up here.</p>
-      <section id="playlists"></section>
+      <section id="playlists-tab">
+        <p id="no-playlists" class="dim" hidden>Your server has no playlists yet. Make one there, and it shows up here.</p>
+        <div id="playlists"></div>
+      </section>
+      <section id="songs-tab" hidden>
+        <form id="search-form" role="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="search" type="search" enterkeyhint="search" placeholder="Songs, artists or albums" aria-label="Search" autocapitalize="none" autocomplete="off" spellcheck="false">
+        </form>
+        <div id="all-songs"></div>
+        <p id="songs-message" class="dim" role="status"></p>
+        <div id="songs-end"></div>
+      </section>
     </main>
 
     <main id="playlist" hidden>

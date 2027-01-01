@@ -89,6 +89,9 @@ body.has-song main { padding-bottom: calc(104px + var(--bottom)); }
 /* Playlists */
 
 #home-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+#tabs { display: flex; gap: 16px; }
+#tabs button { min-height: 44px; color: var(--text-dim); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+#tabs button[aria-pressed="true"] { color: var(--text); }
 #views { margin: 0; }
 #views svg { width: 18px; height: 18px; }
 .notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 12px 12px 12px 16px; border-radius: 16px; background: var(--surface); font-size: 14px; }
@@ -118,6 +121,18 @@ body.has-song main { padding-bottom: calc(104px + var(--bottom)); }
 #playlists[data-view="list"] .pin svg { width: 12px; height: 12px; }
 
 .unavailable { opacity: 0.4; }
+
+/* All songs */
+
+/* Stays below the top while scrolling. */
+#search-form { position: sticky; top: calc(56px + var(--top)); z-index: 1; margin-bottom: 8px; padding-bottom: 8px; background: linear-gradient(var(--bg) 80%, transparent); box-shadow: 0 -12px var(--bg); }
+#search-form svg { position: absolute; top: 12px; left: 14px; color: var(--text-dim); pointer-events: none; }
+#search { width: 100%; height: 48px; padding: 0 16px 0 48px; border: none; border-radius: 24px; background: #1c1c21; color: inherit; font: inherit; font-size: 16px; }
+#search:focus { outline: none; background: var(--raised); }
+#search::placeholder { color: var(--text-dim); }
+#songs-message { padding: 16px 0; }
+/* Keeps long lists fast. */
+#all-songs .song { content-visibility: auto; contain-intrinsic-height: 64px; }
 
 /* One playlist */
 
@@ -158,14 +173,14 @@ body:has(#playlist:not([hidden])) header:not(.scrolled) { background: none; }
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
 }
 
-.song { display: flex; align-items: center; margin: 0 -8px 0 0; }
+.song { display: flex; align-items: center; }
 .play-song { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; min-height: 64px; }
 .play-song .cover { width: 48px; }
 .play-song > span { min-width: 0; }
 .song :is(b, .dim) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .song.current b { color: #ff5c96; }
 
-.saved { color: var(--saved); }
+.saved { margin-right: -8px; color: var(--saved); }
 .saved svg { width: 20px; height: 20px; }
 :is(.saved, #save-all) span { display: none; }
 :is(.saved, #save-all).asking { width: auto; padding: 0 14px; color: var(--danger); font-size: 14px; font-weight: 600; }

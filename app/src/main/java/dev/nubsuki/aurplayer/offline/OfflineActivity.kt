@@ -126,6 +126,7 @@ class OfflineActivity : Activity() {
             "tracks" -> inBackground(reply) {
                 library.tracks(args.getString("id"))?.let { list -> JSONArray(list.map { it.toJson() }) }
             }
+            "songs" -> inBackground(reply) { songs(args.getString("query"), args.getInt("offset")) }
             "save" -> inBackground(reply) {
                 SaveQueue.add(this, library.findTracks(ids(args)).filterNot { library.isSaved(it.id) })
             }
@@ -140,6 +141,20 @@ class OfflineActivity : Activity() {
                 reply(null, null)
             }
         }
+    }
+
+    /** Without a connection, only the saved songs. */
+    private fun songs(query: String, offset: Int): JSONObject {
+        var reached = true
+        val songs = try {
+            library.songs(query, offset)
+        } catch (_: NoConnectionException) {
+            reached = false
+            library.searchSaved(query)
+        }
+        return JSONObject()
+            .put("reached", reached)
+            .put("songs", JSONArray(songs.map { it.toJson() }))
     }
 
     private fun ids(args: JSONObject) = args.getJSONArray("ids").let { ids -> List(ids.length(), ids::getString) }

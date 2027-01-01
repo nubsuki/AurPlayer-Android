@@ -39,6 +39,9 @@ class Library private constructor(context: Context) {
         .filter { songFile(it.id).exists() }
         .associateByTo(LinkedHashMap()) { it.id }
 
+    /** Songs from the list of all songs, so the player knows them too. */
+    private val listedSongs = HashMap<String, Track>()
+
     /** Saves only one song at a time. */
     private val saving = Any()
 
@@ -72,6 +75,7 @@ class Library private constructor(context: Context) {
     fun logOut(keepSongs: Boolean) {
         login = null
         loginStore.clear()
+        listedSongs.clear()
         if (!keepSongs) deleteAll()
     }
 
@@ -118,11 +122,21 @@ class Library private constructor(context: Context) {
 
     @Synchronized
     fun findTracks(ids: List<String>): List<Track> {
-        val known = playlists.flatMap { it.tracks.orEmpty() }.associateBy { it.id } + savedSongs
+        val known = listedSongs + playlists.flatMap { it.tracks.orEmpty() }.associateBy { it.id } + savedSongs
         return ids.mapNotNull(known::get)
     }
 
     // Songs
+
+    fun songs(query: String, offset: Int): List<Track> {
+        val songs = server().songs(query, offset)
+        synchronized(this) { songs.associateByTo(listedSongs) { it.id } }
+        return songs
+    }
+
+    @Synchronized
+    fun searchSaved(query: String): List<Track> =
+        savedSongs.values.filter { it.matches(query) }.sortedBy { it.title.lowercase() }
 
     /** Where the player finds a song. */
     fun source(id: String): Uri {

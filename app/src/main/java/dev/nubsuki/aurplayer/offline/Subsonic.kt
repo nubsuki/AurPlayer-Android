@@ -19,6 +19,7 @@ import org.json.JSONObject
 
 private const val API_VERSION = "1.16.1"
 private const val COVER_SIZE = 600
+private const val SONGS_AT_ONCE = 100
 
 /** Never follows the server to another address, because the links hold the login. */
 val httpClient: OkHttpClient by lazy {
@@ -124,6 +125,11 @@ fun readTrack(json: JSONObject) = Track(
     duration = json.optInt("duration"),
 )
 
+/** Whether every word is in the title, the artist or the album. */
+fun Track.matches(query: String) = query.split(' ').all { word ->
+    listOf(title, artist, album).any { it.contains(word, ignoreCase = true) }
+}
+
 fun Track.toJson(): JSONObject = JSONObject()
     .put("id", id)
     .put("title", title)
@@ -168,6 +174,17 @@ class Subsonic(private val login: Login) {
         // An empty playlist has no list of songs.
         return playlist.copy(tracks = playlist.tracks.orEmpty())
     }
+
+    /** A part of the songs that match [query], or of all songs without one. */
+    fun songs(query: String, offset: Int): List<Track> = ask(
+        "search3",
+        // Two quotes ask for everything.
+        "query" to query.ifEmpty { "\"\"" },
+        "songCount" to "$SONGS_AT_ONCE",
+        "songOffset" to "$offset",
+        "artistCount" to "0",
+        "albumCount" to "0",
+    ).optJSONObject("searchResult3")?.optJSONArray("song")?.objects()?.map(::readTrack).orEmpty()
 
     /** Whether the server has the same song with this id. */
     fun has(track: Track): Boolean = try {
