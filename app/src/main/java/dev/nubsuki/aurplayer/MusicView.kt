@@ -50,7 +50,7 @@ class MusicView(
                     onPluginRequest(request, replyProxy.replyTo(request.opt("id")))
                 }
             }
-            for (name in listOf("player.js", "gear.js")) {
+            for (name in listOf("player.js", "gear.js", "tap.js")) {
                 val script = context.assets.open(name).bufferedReader().use { it.readText() }
                 WebViewCompat.addDocumentStartJavaScript(this, script, setOf(MUSIC_ORIGIN))
             }
